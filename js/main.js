@@ -30,4 +30,38 @@ themeBtn.addEventListener("click", () => {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+const items = [
+    { id: 1, title: "Latte", category: "Drinks", price: 4 },
+    { id: 2, title: "Iced Tea", category: "Drinks", price: 3 },
+    { id: 3, title: "Hot Chocolate", category: "Drinks", price: 5 },
+    { id: 4, title: "Water", category: "Drinks", price: 0 },
+    { id: 5, title: "Muffin", category: "Snacks", price: 3 },
+    { id: 6, title: "Cookie", category: "Snacks", price: 2 },
+    { id: 7, title: "Chicken Wrap", category: "Meals", price: 9 },
+    { id: 8, title: "Veggie Bowl", category: "Meals", price: 11 },
+    { id: 9, title: "Grilled Cheese", category: "Meals", price: 7 },
+    { id: 10, title: "Soup of the Day", category: "Meals", price: 6 }
+  ];
 
+function priceLabel(price) {
+    if (price === 0) {
+      return "Free";
+    } else if (price < 5) {
+      return "Under $5";
+    }
+    return "$" + price;
+  }
+
+function cardHTML(item) {
+    return `
+      <div class="col-12 md:col-6 lg:col-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title">${item.title}</h3>
+            <p>${item.category} · ${priceLabel(item.price)}</p>
+            <button type="button" class="btn-solid theme-primary mt-auto save-btn"
+              data-id="${item.id}" aria-pressed="false">Save</button>
+          </div>
+        </div>
+      </div>`;
+  }
