@@ -1,7 +1,7 @@
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
-"I used Claude to test run it and check any errors after i drafted my code and let Claude guide me how to improve the code"
-// I tested everything myself and can explain each line.
+// I used Claude to test run it and check any errors after I drafted my code, and let Claude guide me on how to improve the code.
+
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
@@ -11,6 +11,15 @@
 //   between "light" and "dark", change its text, and update aria-pressed.
 const pageTitle = document.querySelector("#pageTitle");
 pageTitle.textContent = "Campus Cafe Menu";
+
+// Hide or show the welcome note
+const note = document.querySelector("#note");
+const noteBtn = document.querySelector("#noteBtn");
+noteBtn.addEventListener("click", () => {
+  const isHidden = note.classList.toggle("d-none");
+  noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+  noteBtn.setAttribute("aria-expanded", !isHidden);
+});
 
 const themeBtn = document.querySelector("#themeBtn");
 themeBtn.addEventListener("click", () => {
@@ -30,18 +39,6 @@ themeBtn.addEventListener("click", () => {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
-const items = [
-    { id: 1, title: "Latte", category: "Drinks", price: 4 },
-    { id: 2, title: "Iced Tea", category: "Drinks", price: 3 },
-    { id: 3, title: "Hot Chocolate", category: "Drinks", price: 5 },
-    { id: 4, title: "Water", category: "Drinks", price: 0 },
-    { id: 5, title: "Muffin", category: "Snacks", price: 3 },
-    { id: 6, title: "Cookie", category: "Snacks", price: 2 },
-    { id: 7, title: "Chicken Wrap", category: "Meals", price: 9 },
-    { id: 8, title: "Veggie Bowl", category: "Meals", price: 11 },
-    { id: 9, title: "Grilled Cheese", category: "Meals", price: 7 },
-    { id: 10, title: "Soup of the Day", category: "Meals", price: 6 }
-  ];
 
 function priceLabel(price) {
     if (price === 0) {
@@ -65,3 +62,25 @@ function cardHTML(item) {
         </div>
       </div>`;
   }
+
+// Draw every card from the items array
+const tourList = document.querySelector("#tourList");
+tourList.innerHTML = items.map(cardHTML).join("");
+document.querySelector("#count").textContent = `Showing ${items.length} of ${items.length} items`;
+
+const savedIds = [];
+const savedCount = document.querySelector("#savedCount");
+tourList.addEventListener("click", event => {
+  const btn = event.target.closest(".save-btn");
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const isSaved = btn.classList.toggle("is-saved");
+  btn.textContent = isSaved ? "Saved" : "Save";
+  btn.setAttribute("aria-pressed", isSaved);
+  if (isSaved) {
+    savedIds.push(id);
+  } else {
+    savedIds.splice(savedIds.indexOf(id), 1);
+  }
+  savedCount.textContent = savedIds.length;
+});
